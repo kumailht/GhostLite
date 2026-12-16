@@ -207,6 +207,9 @@
     "llms": {
       "maxAge": 3600
     },
+    "socialCard": {
+      "maxAge": 3600
+    },
     "robotstxt": {
       "maxAge": 3600
     },

@@ -2,6 +2,7 @@ const _ = require('lodash');
 const urlUtils = require('../../shared/url-utils').default;
 const getContextObject = require('./context-object.js');
 const settingsCache = require('../../shared/settings-cache');
+const { getSocialCardUrl } = require('../services/social-card');
 
 function getTwitterImage(data) {
   const context = data.context ? data.context : null;
@@ -17,6 +18,8 @@ function getTwitterImage(data) {
       return urlUtils.relativeToAbsolute(contextObject.twitter_image);
     } else if (contextObject.feature_image) {
       return urlUtils.relativeToAbsolute(contextObject.feature_image);
+    } else if (_.includes(context, 'post')) {
+      return getSocialCardUrl(contextObject);
     } else if (settingsCache.get('twitter_image')) {
       return urlUtils.relativeToAbsolute(settingsCache.get('twitter_image'));
     } else if (settingsCache.get('cover_image')) {

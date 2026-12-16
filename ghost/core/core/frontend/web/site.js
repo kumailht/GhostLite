@@ -65,6 +65,7 @@ module.exports = function setupSiteApp(routerConfig) {
   const { createLlmsService } = require('../services/llms/service');
   const { createLlmsHandler } = require('../services/llms/handler');
   const { createLlmsDiscovery } = require('./middleware/llms-discovery');
+  const { mountSocialCardRoutes } = require('../services/social-card');
 
   const llmsService = createLlmsService({
     settingsCache,
@@ -114,6 +115,8 @@ module.exports = function setupSiteApp(routerConfig) {
   sitemapHandler(siteApp);
 
   llmsHandler.mountLlmsRoutes(siteApp);
+
+  mountSocialCardRoutes(siteApp);
 
   // Theme middleware
   // This should happen AFTER any shared assets are served, as it only changes things to do with templates

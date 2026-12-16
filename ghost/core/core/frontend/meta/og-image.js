@@ -2,6 +2,7 @@ const _ = require('lodash');
 const getContextObject = require('./context-object.js');
 const urlUtils = require('../../shared/url-utils').default;
 const settingsCache = require('../../shared/settings-cache');
+const { getSocialCardUrl } = require('../services/social-card');
 
 function getOgImage(data) {
   const context = data.context ? data.context : null;
@@ -17,6 +18,8 @@ function getOgImage(data) {
       return urlUtils.relativeToAbsolute(contextObject.og_image);
     } else if (contextObject.feature_image) {
       return urlUtils.relativeToAbsolute(contextObject.feature_image);
+    } else if (_.includes(context, 'post')) {
+      return getSocialCardUrl(contextObject);
     } else if (settingsCache.get('og_image')) {
       return urlUtils.relativeToAbsolute(settingsCache.get('og_image'));
     } else if (settingsCache.get('cover_image')) {
